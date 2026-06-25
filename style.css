@@ -1,0 +1,321 @@
+/* ==========================================================================
+   1. Estilos Generales y Tipografía
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121214;
+    color: #e1e1e6;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Encabezado y Navegación (Flexbox Seguro)
+   ========================================================================== */
+header {
+    background-color: #09090a;
+    display: flex;
+    flex-direction: column; /* Móvil por defecto */
+    align-items: center;
+    padding: 15px 5%;
+    border-bottom: 3px solid #ff4500;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .logo h1 {
+    font-size: 26px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+header .logo span {
+    color: #ff4500;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li a {
+    color: #c4c4cc;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: #fff;
+    background-color: #ff4500;
+}
+
+/* ==========================================================================
+   3. Sección Hero (Inicio)
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.hero p {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #c4c4cc;
+}
+
+/* Botones con transiciones suaves */
+.btn {
+    display: inline-block;
+    background-color: #ff4500;
+    color: white;
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #e03e00;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+}
+
+/* ==========================================================================
+   4. Contenedores Estructurados y CSS GRID (Nueva Sección)
+   ========================================================================== */
+.contenido-paginas, .beneficios {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #202024;
+    border-radius: 8px;
+}
+
+h2, h3 {
+    margin-bottom: 20px;
+    color: #ff4500;
+    text-transform: uppercase;
+}
+
+/* Requerimiento: Uso de CSS Grid para los Servicios/Planes */
+/* Configuración Base para Celulares y Tablets */
+.grid-servicios {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 columna en móvil */
+    gap: 25px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+/* Configuración Especial para Computadoras */
+@media (min-width: 900px) {
+    .hero {
+        padding: 120px 20px;
+    }
+    .hero h2 {
+        font-size: 48px;
+    }
+    .grid-servicios {
+        grid-template-columns: repeat(3, 1fr); /* ¡Fuerza las 3 columnas horizontales! */
+    }
+}
+
+.tarjeta-servicio {
+    background-color: #121214;
+    padding: 25px;
+    border-radius: 6px;
+    border: 1px solid #29292e;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-servicio:hover {
+    transform: scale(1.03);
+    border-color: #ff4500;
+}
+
+.icono-servicio {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.precio {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    margin: 15px 0;
+}
+
+/* Listas y Formularios */
+ul, ol {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+fieldset {
+    border: 1px solid #29292e;
+    padding: 20px;
+    border-radius: 6px;
+    background-color: #121214;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 10px;
+    color: #ff4500;
+}
+
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    color: #c4c4cc;
+}
+
+.campo input, .campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #29292e;
+    border-radius: 4px;
+    background-color: #202024;
+    color: #fff;
+}
+
+/* ==========================================================================
+   5. Pie de Página
+   ========================================================================== */
+footer {
+    background-color: #09090a;
+    color: #8d8d99;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    margin-top: 40px;
+    border-top: 1px solid #29292e;
+}
+
+/* ==========================================================================
+   6. MEDIA QUERIES (Requerimiento de Adaptabilidad Móvil/Tablet/PC)
+   ========================================================================== */
+
+/* Tablets (Pantallas desde 600px en adelante) */
+@media (min-width: 600px) {
+    header {
+        flex-direction: row; /* Menú horizontal */
+        justify-content: space-between;
+    }
+    header .logo h1 {
+        margin-bottom: 0;
+    }
+    .hero h2 {
+        font-size: 40px;
+    }
+    .grid-servicios {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
+    }
+}
+
+/* Escritorio (Pantallas desde 900px en adelante) */
+@media (min-width: 900px) {
+    .hero {
+        padding: 120px 20px;
+    }
+    .hero h2 {
+        font-size: 48px;
+    }
+    .grid-servicios {
+        grid-template-columns: repeat(3, 1fr); /* 3 columnas en computadoras */
+    }
+}
+/* Estilos para los botones de planes específicos */
+.btn-plan {
+    display: inline-block;
+    background-color: transparent;
+    color: #ff4500;
+    padding: 8px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    border: 2px solid #ff4500;
+    margin-top: 15px;
+    text-transform: uppercase;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-plan:hover {
+    background-color: #ff4500;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Contenedor de detalles del plan seleccionado */
+.detalle-plan-container {
+    max-width: 700px;
+    margin: 50px auto;
+    background-color: #202024;
+    padding: 40px;
+    border-radius: 8px;
+    border-top: 4px solid #ff4500;
+    text-align: center;
+}
+
+.detalle-plan-container h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.caracteristicas-lista {
+    list-style: none;
+    margin: 30px 0;
+    padding: 0;
+    text-align: left;
+}
+
+.caracteristicas-lista li {
+    padding: 12px 0;
+    border-bottom: 1px solid #29292e;
+    font-size: 16px;
+}
+/* Centrado exclusivo para los dos bloques de Misión y Visión en PC */
+@media (min-width: 900px) {
+    .grid-identidad {
+        grid-template-columns: repeat(2, minmax(300px, 420px)) !important;
+        justify-content: center;
+    }
+}
